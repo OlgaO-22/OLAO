@@ -1,0 +1,135 @@
+
+{% extends 'layout/basic.html' %}
+{% load thumbnail %}
+{% load static %}
+{% load django_bootstrap5 %}
+
+{% block title %}{{ rubric }} — OLAO{% endblock %}
+
+{% block content %}
+
+<section class="olao-category-page">
+
+    <div class="olao-category-heading">
+
+        <span>OLAO FASHION & JEWELRY</span>
+
+        <h1>{{ rubric.name }}</h1>
+
+    </div>
+
+    <div class="olao-search-panel">
+
+        <form method="get" class="olao-search-form">
+
+            <div class="olao-search-input">
+                {% bootstrap_field form.keyword show_label=False wrapper_class='' %}
+            </div>
+
+            <button type="submit" class="olao-search-button">
+                Найти товар
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if bbs %}
+
+        <div class="olao-section-heading ol ao-catalog-heading">
+            <h2>Каталог товаров</h2>
+        </div>
+
+        <div class="olao-products-grid">
+
+            {% for bb in bbs %}
+
+                {% url 'main:bb_detail' rubric_pk=rubric.pk pk=bb.pk as url %}
+
+                <article class="olao-product-card">
+
+                    <a href="{{ url }}{{ all }}"
+                       class="olao-product-image">
+
+                        {% if bb.image %}
+
+                            <img src="{% thumbnail bb.image 'default' %}"
+                                 alt="{{ bb.title }}">
+
+                        {% else %}
+
+                            <img src="{% static 'main/empty.jpg' %}"
+                                 alt="Изображение отсутствует">
+
+                        {% endif %}
+
+                    </a>
+
+                    <div class="olao-product-info">
+
+                        <span class="olao-product-category">
+                            {{ bb.rubric }}
+                        </span>
+
+                        <h3>
+                            <a href="{{ url }}{{ all }}">
+                                {{ bb.title }}
+                            </a>
+                        </h3>
+
+                        <p class="olao-product-description">
+                            {{ bb.content|truncatechars:110 }}
+                        </p>
+
+                        <div class="olao-product-bottom">
+
+                            <span class="olao-product-price">
+                                {{ bb.price|floatformat:0 }} ₽
+                            </span>
+
+                            <a href="{{ url }}{{ all }}"
+                               class="olao-product-button">
+                                Подробнее
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="olao-pagination">
+
+            {% bootstrap_pagination page url=keyword %}
+
+        </div>
+
+    {% else %}
+
+        <div class="olao-empty-category">
+
+            <span class="olao-empty-label">OLAO COLLECTION</span>
+
+            <h2>Товары пока не найдены</h2>
+
+            <p>
+                Попробуй изменить поисковый запрос
+                или загляни сюда немного позже.
+            </p>
+
+            <a href="{% url 'main:rubric_bbs' pk=rubric.pk %}"
+               class="olao-product-button">
+                Показать все товары
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

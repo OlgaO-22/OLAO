@@ -1,0 +1,203 @@
+
+{% extends 'layout/basic.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}{{ bb.title }}{% endblock %}
+
+{% block content %}
+
+<div class="olao-detail">
+
+    <a href="{% url 'main:rubric_bbs' pk=bb.rubric.pk %}"
+       class="olao-back-link">
+        ← Вернуться к объявлениям
+    </a>
+
+    <div class="olao-detail-grid">
+
+        <div class="olao-gallery">
+
+            <div class="olao-gallery-main">
+
+                {% if bb.image %}
+                    <img id="mainProductImage"
+                         src="{{ bb.image.url }}"
+                         alt="{{ bb.title }}">
+                {% else %}
+                    <div id="productPlaceholder"
+                         class="olao-image-placeholder">
+                        Фотография отсутствует
+                    </div>
+
+                    <img id="mainProductImage"
+                         alt="{{ bb.title }}"
+                         hidden>
+                {% endif %}
+
+            </div>
+
+            {% if ais %}
+
+                <div class="olao-gallery-thumbnails">
+
+                    {% if bb.image %}
+                        <button type="button"
+                                class="olao-gallery-thumb active"
+                                data-image="{{ bb.image.url }}"
+                                aria-label="Основная фотография">
+
+                            <img src="{{ bb.image.url }}"
+                                 alt="{{ bb.title }}">
+
+                        </button>
+                    {% endif %}
+
+                    {% for ai in ais %}
+
+                        <button type="button"
+                                class="olao-gallery-thumb"
+                                data-image="{{ ai.image.url }}"
+                                aria-label="Дополнительная фотография {{ forloop.counter }}">
+
+                            <img src="{{ ai.image.url }}"
+                                 alt="{{ bb.title }}">
+
+                        </button>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="olao-detail-info">
+
+            <div class="olao-detail-category">
+                {{ bb.rubric }}
+            </div>
+
+            <h1 class="olao-detail-title">
+                {{ bb.title }}
+            </h1>
+
+            <div class="olao-detail-price">
+                {{ bb.price|floatformat:0 }} ₽
+            </div>
+
+            <div class="olao-detail-description">
+
+                <h3>Описание</h3>
+
+                <div>
+                    {{ bb.content|linebreaksbr }}
+                </div>
+
+            </div>
+
+            <div class="olao-detail-contacts">
+
+                <h3>Контакты продавца</h3>
+
+                <div>
+                    {{ bb.contacts|linebreaksbr }}
+                </div>
+
+            </div>
+
+            <div class="olao-detail-date">
+                Опубликовано: {{ bb.created_at|date:"d.m.Y H:i" }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <section class="olao-comments">
+
+        <h2>Комментарии</h2>
+
+        {% if comments %}
+
+            <div class="olao-comments-list">
+
+                {% for comment in comments %}
+
+                    <article class="olao-comment">
+
+                        <div class="olao-comment-header">
+
+                            <strong>{{ comment.author }}</strong>
+
+                            <span>
+                                {{ comment.created_at|date:"d.m.Y H:i" }}
+                            </span>
+
+                        </div>
+
+                        <p>{{ comment.content|linebreaksbr }}</p>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="olao-no-comments">
+                Пока нет комментариев.
+            </p>
+
+        {% endif %}
+
+        <div class="olao-comment-form">
+
+            <h3>Оставить комментарий</h3>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% bootstrap_form form layout='vertical' %}
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Добавить комментарий
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const mainImage = document.getElementById('mainProductImage');
+    const placeholder = document.getElementById('productPlaceholder');
+    const thumbnails = document.querySelectorAll('.olao-gallery-thumb');
+
+    thumbnails.forEach(function (thumbnail) {
+        thumbnail.addEventListener('click', function () {
+            mainImage.src = thumbnail.dataset.image;
+            mainImage.hidden = false;
+
+            if (placeholder) {
+                placeholder.hidden = true;
+            }
+
+            thumbnails.forEach(function (item) {
+                item.classList.remove('active');
+            });
+
+            thumbnail.classList.add('active');
+        });
+    });
+});
+</script>
+
+{% endblock %}

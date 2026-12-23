@@ -1,0 +1,63 @@
+
+{% extends 'layout/basic.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Мои данные — OLAO{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <p class="text-uppercase mb-2"
+           style="letter-spacing: 3px; color: #B9A596; font-size: 11px;">
+            OLAO FASHION & JEWELRY
+        </p>
+
+        <h1 style="font-family: Georgia, serif; color: #51463E;">
+            Личные данные
+        </h1>
+
+        <p style="color: #92857A;">
+            Управляй информацией своего аккаунта
+        </p>
+
+    </div>
+
+    <div class="bg-white rounded-3 p-4 p-md-5 mx-auto"
+         style="max-width: 700px; border: 1px solid #EAE3DC;">
+
+        <h3 class="mb-4"
+            style="font-family: Georgia, serif; color: #51463E;">
+            Профиль пользователя {{ user.username }}
+        </h3>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% bootstrap_form form layout='vertical' %}
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                <button type="submit"
+                        class="btn px-5 py-2"
+                        style="background: #51463E; color: white;">
+                    Сохранить изменения
+                </button>
+
+                <a href="{% url 'main:profile' %}"
+                   class="btn btn-outline-secondary px-4 py-2">
+                    Отмена
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

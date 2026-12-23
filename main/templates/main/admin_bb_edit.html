@@ -1,0 +1,26 @@
+
+{% extends 'layout/basic.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Редактирование объявления — OLAO{% endblock %}
+
+{% block content %}
+<h1>Редактирование объявления</h1>
+
+<p>Автор объявления: {{ bb.author }}</p>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% bootstrap_form form layout='vertical' %}
+    {% bootstrap_formset formset layout='vertical' %}
+
+    <button type="submit" class="btn btn-primary">
+        Сохранить изменения
+    </button>
+
+    <a href="{% url 'main:admin_dashboard' %}"
+       class="btn btn-outline-secondary">
+        Отмена
+    </a>
+</form>
+{% endblock %}

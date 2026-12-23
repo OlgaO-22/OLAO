@@ -1,0 +1,63 @@
+
+{% extends 'layout/basic.html' %}
+
+{% block title %}Управление объявлениями — OLAO{% endblock %}
+
+{% block content %}
+<div class="admin-heading">
+    <div>
+        <span class="olao-start-label">OLAO ADMINISTRATION</span>
+        <h1>Управление объявлениями</h1>
+        <p>Все публикации пользователей</p>
+    </div>
+    <span class="badge text-bg-secondary">Администратор</span>
+</div>
+
+<div class="admin-stats">
+    Всего объявлений: <strong>{{ bbs|length }}</strong>
+</div>
+
+{% if bbs %}
+<div class="vstack gap-3 my-4">
+    {% for bb in bbs %}
+    <div class="card">
+        <div class="row p-3">
+            <div class="col-md-2">
+                {% if bb.image %}
+                    <img src="{{ bb.image.url }}" class="img-fluid"
+                         alt="{{ bb.title }}">
+                {% endif %}
+            </div>
+
+            <div class="col-md-10 card-body">
+                <h3 class="card-title">{{ bb.title }}</h3>
+                <p>{{ bb.content|truncatewords:30 }}</p>
+                <p class="fw-bold">{{ bb.price }} руб.</p>
+                <p>Автор: {{ bb.author }}</p>
+                <p>Категория: {{ bb.rubric }}</p>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{% url 'main:admin_bb_edit' pk=bb.pk %}"
+                       class="btn btn-primary">
+                        Изменить
+                    </a>
+
+                    <a href="{% url 'main:admin_bb_delete' pk=bb.pk %}"
+                       class="btn btn-danger">
+                        Удалить
+                    </a>
+
+                    <a href="{% url 'main:bb_detail' rubric_pk=bb.rubric.pk pk=bb.pk %}"
+                       class="btn btn-outline-secondary">
+                        Просмотреть
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>Объявлений пока нет.</p>
+{% endif %}
+{% endblock %}

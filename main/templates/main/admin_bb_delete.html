@@ -1,0 +1,31 @@
+
+{% extends 'layout/basic.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Удаление объявления — OLAO{% endblock %}
+
+{% block content %}
+<h1>Удаление объявления</h1>
+
+<div class="card p-4">
+    <h3>{{ bb.title }}</h3>
+
+    <p>Автор: {{ bb.author }}</p>
+    <p>Стоимость: {{ bb.price }} руб.</p>
+
+    <p>Вы действительно хотите удалить это объявление и связанные изображения?</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger">
+            Удалить объявление
+        </button>
+
+        <a href="{% url 'main:admin_dashboard' %}"
+           class="btn btn-outline-secondary">
+            Отмена
+        </a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+
+{% extends 'layout/basic.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Вход — OLAO{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="bg-white rounded-3 p-4 p-md-5 mx-auto"
+         style="max-width: 550px; border: 1px solid #EAE3DC;">
+
+        {% if user.is_authenticated %}
+            <div class="text-center">
+                <h3>Вы уже вошли в аккаунт</h3>
+
+                {% if user.is_staff %}
+                    <a href="{% url 'main:admin_dashboard' %}"
+                       class="btn mt-3"
+                       style="background: #51463E; color: white;">
+                        Панель администратора
+                    </a>
+                {% else %}
+                    <a href="{% url 'main:index' %}"
+                       class="btn mt-3"
+                       style="background: #51463E; color: white;">
+                        Перейти к объявлениям
+                    </a>
+                {% endif %}
+            </div>
+        {% else %}
+            <h3 class="mb-4"
+                style="font-family: Georgia, serif; color: #51463E;">
+                {% if request.GET.role == 'admin' %}
+                    Вход администратора
+                {% else %}
+                    Вход пользователя
+                {% endif %}
+            </h3>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <input type="hidden" name="role"
+                       value="{{ request.GET.role|default:'user' }}">
+
+                {% bootstrap_form form layout='vertical' %}
+
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <button type="submit"
+                        class="btn w-100 py-2 mt-3"
+                        style="background: #51463E; color: white;">
+                    Войти
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <span class="small" style="color: #92857A;">
+                    Ещё нет аккаунта?
+                </span>
+                <a href="{% url 'main:register' %}"
+                   class="small text-decoration-none"
+                   style="color: #51463E;">
+                    Зарегистрироваться
+                </a>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'main:start' %}"
+                   class="small text-decoration-none"
+                   style="color: #92857A;">
+                    Вернуться к выбору роли
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

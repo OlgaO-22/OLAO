@@ -1,0 +1,85 @@
+
+{% extends 'layout/basic.html' %}
+{% load static %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+
+<section class="olao-hero">
+    <p class="olao-hero-label">FASHION & JEWELRY</p>
+    <h1>Найди свой стиль</h1>
+</section>
+
+<section class="olao-products-section">
+
+    <div class="olao-section-heading">
+        <span>НОВИНКИ</span>
+        <h2>Последние поступления</h2>
+    </div>
+
+    {% if bbs %}
+
+    <div class="olao-products-grid">
+
+        {% for bb in bbs %}
+
+        {% url 'main:bb_detail' rubric_pk=bb.rubric.pk pk=bb.pk as url %}
+
+        <article class="olao-product-card">
+
+            <a href="{{ url }}" class="olao-product-image">
+
+                {% if bb.image %}
+                    <img src="{{ bb.image.url }}" alt="{{ bb.title }}">
+                {% else %}
+                    <img src="{% static 'main/empty.jpg' %}" alt="Изображение отсутствует">
+                {% endif %}
+
+            </a>
+
+            <div class="olao-product-info">
+
+                <span class="olao-product-category">
+                    {{ bb.rubric }}
+                </span>
+
+                <h3>
+                    <a href="{{ url }}">{{ bb.title }}</a>
+                </h3>
+
+                <p class="olao-product-description">
+                    {{ bb.content|truncatechars:100 }}
+                </p>
+
+                <div class="olao-product-bottom">
+
+                    <span class="olao-product-price">
+                        {{ bb.price|floatformat:0 }} руб.
+                    </span>
+
+                    <a href="{{ url }}" class="olao-product-button">
+                        Подробнее
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="olao-empty">
+        <h3>Пока здесь пусто</h3>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

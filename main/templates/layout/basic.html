@@ -1,0 +1,179 @@
+
+{% load django_bootstrap5 %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Главная{% endblock %} — OLAO</title>
+
+    {% bootstrap_css %}
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+    {% bootstrap_javascript %}
+</head>
+
+<body class="olao-body">
+
+<header class="olao-header">
+    <div class="olao-header-inner">
+
+        <a href="{% url 'main:index' %}" class="olao-logo">
+            OLAO
+            <span>FASHION & JEWELRY</span>
+        </a>
+
+        <div class="olao-header-right">
+            {% if user.is_authenticated %}
+                <div class="dropdown">
+                    <a class="olao-account dropdown-toggle"
+                       href="#"
+                       data-bs-toggle="dropdown">
+                        {% if user.is_staff %}
+                            Администратор
+                        {% else %}
+                            Мой профиль
+                        {% endif %}
+                    </a>
+
+                    <div class="dropdown-menu dropdown-menu-end">
+
+                        {% if user.is_staff %}
+                            <a class="dropdown-item"
+                               href="{% url 'main:admin_dashboard' %}">
+                                Панель управления
+                            </a>
+                        {% endif %}
+
+                        <a class="dropdown-item"
+                           href="{% url 'main:profile' %}">
+                            Мои объявления
+                        </a>
+
+                        <a class="dropdown-item"
+                           href="{% url 'main:profile_edit' %}">
+                            Личные данные
+                        </a>
+
+                        <a class="dropdown-item"
+                           href="{% url 'main:password_edit' %}">
+                            Изменить пароль
+                        </a>
+
+                        <hr class="dropdown-divider">
+
+                        <form method="post"
+                              action="{% url 'main:logout' %}"
+                              class="px-3">
+                            {% csrf_token %}
+                            {% bootstrap_button 'Выйти' button_class='btn-outline-dark' %}
+                        </form>
+
+                        <hr class="dropdown-divider">
+
+                        <a class="dropdown-item text-danger"
+                           href="{% url 'main:profile_delete' %}">
+                            Удалить аккаунт
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <a href="{% url 'main:start' %}" class="olao-account">
+                    Войти
+                </a>
+
+                <a href="{% url 'main:register' %}" class="olao-register">
+                    Регистрация
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+</header>
+
+<nav class="olao-navigation">
+
+    <a href="{% url 'main:index' %}" class="olao-nav-link">
+        Главная
+    </a>
+
+    {% if user.is_staff %}
+        <a href="{% url 'main:admin_dashboard' %}"
+           class="olao-nav-link">
+            Панель управления
+        </a>
+    {% endif %}
+
+    {% regroup rubrics by super_rubric as rubric_groups %}
+
+    {% for group in rubric_groups %}
+        <div class="olao-nav-dropdown">
+
+            <button type="button"
+                    class="olao-nav-link olao-nav-category"
+                    aria-expanded="false">
+                {{ group.grouper.name }}
+            </button>
+
+            <div class="olao-dropdown-menu">
+                {% for rubric in group.list %}
+                    <a href="{% url 'main:rubric_bbs' pk=rubric.pk %}">
+                        {{ rubric.name }}
+                    </a>
+                {% endfor %}
+            </div>
+
+        </div>
+    {% endfor %}
+
+    <a href="{% url 'main:other' page='about' %}"
+       class="olao-nav-link">
+        О проекте
+    </a>
+
+</nav>
+
+<div class="olao-container">
+    <main class="olao-main">
+        {% bootstrap_messages %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+</div>
+
+<footer class="olao-footer">
+    <div class="olao-footer-logo">OLAO</div>
+    <p>FASHION & JEWELRY</p>
+    <p>Стиль начинается с тебя.</p>
+    <span>© OLAO, 2026</span>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdowns = document.querySelectorAll('.olao-nav-dropdown');
+
+    dropdowns.forEach(function (dropdown) {
+        const button = dropdown.querySelector('.olao-nav-category');
+
+        button.addEventListener('click', function () {
+            if (window.matchMedia('(max-width: 768px)').matches) {
+                const isOpen = dropdown.classList.toggle('is-open');
+                button.setAttribute('aria-expanded', isOpen);
+
+                dropdowns.forEach(function (other) {
+                    if (other !== dropdown) {
+                        other.classList.remove('is-open');
+                        other.querySelector('.olao-nav-category')
+                            .setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>

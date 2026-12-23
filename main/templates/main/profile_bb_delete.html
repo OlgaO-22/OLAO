@@ -1,0 +1,69 @@
+
+{% extends 'layout/basic.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Удаление товара — OLAO{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="bg-white rounded-3 p-4 p-md-5 mx-auto text-center"
+         style="max-width: 650px; border: 1px solid #EAE3DC;">
+
+        <p class="text-uppercase mb-3"
+           style="letter-spacing: 3px; color: #B9A596; font-size: 11px;">
+            OLAO FASHION & JEWELRY
+        </p>
+
+        <h1 class="mb-4"
+            style="font-family: Georgia, serif; color: #51463E;">
+            Удаление товара
+        </h1>
+
+        <p class="mb-4" style="color: #71665E;">
+            Вы действительно хотите удалить этот товар?
+        </p>
+
+        <div class="rounded-3 p-4 mb-4"
+             style="background: #F7F4EF;">
+
+            <h3 class="mb-2"
+                style="font-family: Georgia, serif; color: #51463E;">
+                {{ bb.title }}
+            </h3>
+
+            <p class="fw-bold mb-0"
+               style="font-size: 22px; color: #51463E;">
+                {{ bb.price|floatformat:0 }} руб.
+            </p>
+
+        </div>
+
+        <p class="small mb-4" style="color: #92857A;">
+            После подтверждения объявление будет удалено.
+            Это действие нельзя отменить.
+        </p>
+
+        <form method="post"
+              class="d-flex flex-wrap justify-content-center gap-3">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="btn btn-danger px-4 py-2">
+                Да, удалить товар
+            </button>
+
+            <a href="{% url 'main:profile' %}"
+               class="btn btn-outline-secondary px-4 py-2">
+                Отмена
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

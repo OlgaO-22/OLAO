@@ -1,0 +1,156 @@
+
+{% extends 'layout/basic.html' %}
+{% load static %}
+
+{% block title %}Мой профиль — OLAO{% endblock %}
+
+{% block content %}
+
+<div class="olao-profile">
+
+    <section class="olao-profile-welcome">
+
+        <span class="olao-profile-label">
+            ЛИЧНЫЙ КАБИНЕТ OLAO
+        </span>
+
+        <h1>Мой профиль</h1>
+
+        {% if user.first_name and user.last_name %}
+            <p>
+                Здравствуйте, {{ user.first_name }} {{ user.last_name }}!
+            </p>
+        {% else %}
+            <p>
+                Здравствуйте, {{ user.username }}!
+            </p>
+        {% endif %}
+
+    </section>
+
+    <section class="olao-profile-products">
+
+        <div class="olao-profile-heading">
+
+            <div>
+                <span class="olao-profile-label">
+                    ВАШ МАГАЗИН
+                </span>
+
+                <h2>Мои объявления</h2>
+
+                <p>Все ваши опубликованные товары</p>
+            </div>
+
+            <a href="{% url 'main:profile_bb_add' %}"
+               class="olao-add-product">
+                <span>+</span> Добавить товар
+            </a>
+
+        </div>
+
+        {% if bbs %}
+
+            <div class="olao-products-grid">
+
+                {% for bb in bbs %}
+
+                    {% url 'main:profile_bb_detail' pk=bb.pk as url %}
+
+                    <article class="olao-product-card">
+
+                        <a href="{{ url }}"
+                           class="olao-product-image">
+
+                            {% if bb.image %}
+
+                                <img src="{{ bb.image.url }}"
+                                     alt="{{ bb.title }}">
+
+                            {% else %}
+
+                                <img src="{% static 'main/empty.jpg' %}"
+                                     alt="Изображение отсутствует">
+
+                            {% endif %}
+
+                        </a>
+
+                        <div class="olao-product-info">
+
+                            <span class="olao-product-category">
+                                {{ bb.rubric }}
+                            </span>
+
+                            <h3>
+                                <a href="{{ url }}">
+                                    {{ bb.title }}
+                                </a>
+                            </h3>
+
+                            <p class="olao-product-description">
+                                {{ bb.content|truncatechars:100 }}
+                            </p>
+
+                            <div class="olao-product-bottom">
+
+                                <span class="olao-product-price">
+                                    {{ bb.price|floatformat:0 }} ₽
+                                </span>
+
+                                <a href="{{ url }}"
+                                   class="olao-product-button">
+                                    Открыть товар
+                                </a>
+
+                                <div class="olao-product-actions">
+
+                                    <a href="{% url 'main:profile_bb_edit' pk=bb.pk %}"
+                                       class="olao-edit-button">
+                                        Редактировать
+                                    </a>
+
+                                    <a href="{% url 'main:profile_bb_delete' pk=bb.pk %}"
+                                       class="olao-delete-button">
+                                        Удалить
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="olao-profile-empty">
+
+                <div class="olao-empty-icon">♡</div>
+
+                <h3>Пока здесь пусто</h3>
+
+                <p>
+                    У вас пока нет опубликованных товаров.
+                    Самое время добавить первый!
+                </p>
+
+                <a href="{% url 'main:profile_bb_add' %}"
+                   class="olao-add-product">
+                    + Добавить первый товар
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+
+{% extends 'layout/basic.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Регистрация — OLAO{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+    </div>
+
+    <div class="bg-white rounded-3 p-4 p-md-5 mx-auto"
+         style="max-width: 650px; border: 1px solid #EAE3DC;">
+
+        <h3 class="mb-4"
+            style="font-family: Georgia, serif; color: #51463E;">
+            Регистрация нового пользователя
+        </h3>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% bootstrap_form form layout='vertical' %}
+
+            <button type="submit"
+                    class="btn w-100 py-2 mt-3"
+                    style="background: #51463E; color: white;">
+                Зарегистрироваться
+            </button>
+
+        </form>
+
+        <div class="text-center mt-4">
+
+            <span class="small" style="color: #92857A;">
+                Уже есть аккаунт?
+            </span>
+
+            <a href="{% url 'main:login' %}"
+               class="small text-decoration-none"
+               style="color: #51463E;">
+                Войти
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+
+{% extends 'layout/basic.html' %}
+
+{% block title %}Добро пожаловать — OLAO{% endblock %}
+
+{% block content %}
+<div class="olao-start">
+    <div class="olao-start-heading">
+        <span class="olao-start-label">FASHION & JEWELRY</span>
+        <h1>Добро пожаловать в OLAO</h1>
+        <p>Выберите способ входа</p>
+    </div>
+
+    <div class="olao-role-cards">
+        <a href="{% url 'main:login' %}?role=user" class="olao-role-card">
+            <span class="olao-role-icon">♡</span>
+            <h2>Пользователь</h2>
+            <span class="olao-role-button">Войти как пользователь</span>
+        </a>
+
+        <a href="{% url 'main:login' %}?role=admin" class="olao-role-card">
+            <span class="olao-role-icon">✧</span>
+            <h2>Администратор</h2>
+            <span class="olao-role-button">Войти как администратор</span>
+        </a>
+    </div>
+
+    <div class="olao-start-register">
+        Ещё нет аккаунта?
+        <a href="{% url 'main:register' %}">Зарегистрироваться</a>
+    </div>
+</div>
+{% endblock %}

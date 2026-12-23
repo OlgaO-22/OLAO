@@ -1,0 +1,215 @@
+
+{% extends 'layout/basic.html' %}
+
+{% block title %}{{ bb.title }} — Мои объявления OLAO{% endblock %}
+
+{% block content %}
+
+<div class="olao-detail ol ao-profile-detail">
+
+    <a href="{% url 'main:profile' %}" class="olao-back-link">
+        ← Вернуться в личный кабинет
+    </a>
+
+    <div class="olao-profile-detail-label">
+        МОИ ОБЪЯВЛЕНИЯ / ПРОСМОТР ТОВАРА
+    </div>
+
+    <div class="olao-detail-grid">
+
+        <div class="olao-gallery">
+
+            <div class="olao-gallery-main">
+
+                {% if bb.image %}
+
+                    <img id="mainProductImage"
+                         src="{{ bb.image.url }}"
+                         alt="{{ bb.title }}">
+
+                {% else %}
+
+                    <div id="productPlaceholder"
+                         class="olao-image-placeholder">
+                        Фотография отсутствует
+                    </div>
+
+                    <img id="mainProductImage"
+                         alt="{{ bb.title }}"
+                         hidden>
+
+                {% endif %}
+
+            </div>
+
+            {% if ais %}
+
+                <div class="olao-gallery-thumbnails">
+
+                    {% if bb.image %}
+
+                        <button type="button"
+                                class="olao-gallery-thumb active"
+                                data-image="{{ bb.image.url }}"
+                                aria-label="Основная фотография">
+
+                            <img src="{{ bb.image.url }}"
+                                 alt="{{ bb.title }}">
+
+                        </button>
+
+                    {% endif %}
+
+                    {% for ai in ais %}
+
+                        <button type="button"
+                                class="olao-gallery-thumb"
+                                data-image="{{ ai.image.url }}"
+                                aria-label="Дополнительная фотография {{ forloop.counter }}">
+
+                            <img src="{{ ai.image.url }}"
+                                 alt="{{ bb.title }}">
+
+                        </button>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="olao-detail-info">
+
+            <div class="olao-detail-category">
+                {{ bb.rubric }}
+            </div>
+
+            <h1 class="olao-detail-title">
+                {{ bb.title }}
+            </h1>
+
+            <div class="olao-detail-price">
+                {{ bb.price|floatformat:0 }} ₽
+            </div>
+
+            <div class="olao-detail-description">
+
+                <h3>Описание товара</h3>
+
+                <div>
+                    {{ bb.content|linebreaksbr }}
+                </div>
+
+            </div>
+
+            <div class="olao-detail-contacts">
+
+                <h3>Контактная информация</h3>
+
+                <div>
+                    {{ bb.contacts|linebreaksbr }}
+                </div>
+
+            </div>
+
+            <div class="olao-detail-date">
+                Добавлено: {{ bb.created_at|date:"d.m.Y H:i" }}
+            </div>
+
+            <div class="olao-owner-actions">
+
+                <a href="{% url 'main:profile_bb_edit' pk=bb.pk %}"
+                   class="olao-owner-edit">
+                    Редактировать объявление
+                </a>
+
+                <a href="{% url 'main:profile_bb_delete' pk=bb.pk %}"
+                   class="olao-owner-delete">
+                    Удалить объявление
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <section class="olao-comments">
+
+        <h2>Комментарии к объявлению</h2>
+
+        {% if comments %}
+
+            <div class="olao-comments-list">
+
+                {% for comment in comments %}
+
+                    <article class="olao-comment">
+
+                        <div class="olao-comment-header">
+
+                            <strong>{{ comment.author }}</strong>
+
+                            <span>
+                                {{ comment.created_at|date:"d.m.Y H:i" }}
+                            </span>
+
+                        </div>
+
+                        <p>{{ comment.content|linebreaksbr }}</p>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="olao-profile-no-comments">
+                Пока к этому объявлению никто не оставил комментариев.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const mainImage = document.getElementById('mainProductImage');
+    const placeholder = document.getElementById('productPlaceholder');
+
+    const thumbnails = document.querySelectorAll(
+        '.olao-gallery-thumb'
+    );
+
+    thumbnails.forEach(function (thumbnail) {
+
+        thumbnail.addEventListener('click', function () {
+
+            mainImage.src = thumbnail.dataset.image;
+            mainImage.hidden = false;
+
+            if (placeholder) {
+                placeholder.hidden = true;
+            }
+
+            thumbnails.forEach(function (item) {
+                item.classList.remove('active');
+            });
+
+            thumbnail.classList.add('active');
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

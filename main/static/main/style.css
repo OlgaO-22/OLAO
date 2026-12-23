@@ -1,0 +1,1413 @@
+
+:root {
+    --olao-bg: #F7F4EF;
+    --olao-white: #FFFFFF;
+    --olao-beige: #E8DED3;
+    --olao-accent: #B9A596;
+    --olao-brown: #51463E;
+    --olao-text: #514A44;
+    --olao-muted: #92857A;
+    --olao-border: #EAE3DC;
+    --olao-shadow: 0 8px 28px rgba(81, 70, 62, 0.07);
+    --olao-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.olao-body {
+    margin: 0;
+    padding: 0;
+    background: var(--olao-bg);
+    color: var(--olao-text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+a {
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.olao-header {
+    position: relative;
+    z-index: 1100;
+    background: var(--olao-white);
+    border-bottom: 1px solid var(--olao-border);
+    padding: 16px 5%;
+}
+
+.olao-header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.olao-logo {
+    display: inline-flex;
+    flex-direction: column;
+    color: var(--olao-brown);
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    letter-spacing: 8px;
+    line-height: 1.2;
+}
+
+.olao-logo:hover {
+    color: var(--olao-accent);
+}
+
+.olao-logo span {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.olao-header-right {
+    position: relative;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.olao-header-right .dropdown {
+    position: relative;
+}
+
+.olao-account {
+    color: var(--olao-brown);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.olao-account:hover {
+    color: var(--olao-accent);
+}
+
+.olao-register {
+    display: inline-block;
+    background: var(--olao-brown);
+    color: white;
+    padding: 9px 21px;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 4px;
+}
+
+.olao-register:hover {
+    background: var(--olao-accent);
+    color: white;
+}
+
+.olao-header-right .dropdown-menu {
+    z-index: 1300;
+    position: absolute;
+    background: var(--olao-white);
+    border: 1px solid var(--olao-border);
+    border-radius: 6px;
+    box-shadow: var(--olao-shadow);
+    padding: 8px;
+}
+
+.dropdown-item {
+    color: var(--olao-text);
+    font-size: 14px;
+    padding: 9px 13px;
+    border-radius: 4px;
+}
+
+.dropdown-item:hover {
+    background: var(--olao-bg);
+    color: var(--olao-brown);
+}
+
+.olao-navigation {
+    position: relative;
+    z-index: 900;
+    background: var(--olao-bg);
+    border-bottom: 1px solid var(--olao-border);
+    min-height: 56px;
+    padding: 8px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 36px;
+}
+
+.olao-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 0;
+    color: var(--olao-text);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.olao-nav-link:hover {
+    color: var(--olao-accent);
+}
+
+.olao-nav-category {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.olao-nav-dropdown {
+    position: relative;
+    display: block;
+}
+
+.olao-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -15px;
+    min-width: 230px;
+    padding: 10px 0;
+    background: var(--olao-white);
+    border: 1px solid var(--olao-border);
+    box-shadow: var(--olao-shadow);
+    border-radius: 6px;
+    z-index: 2000;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+    .olao-nav-dropdown:hover > .olao-dropdown-menu,
+    .olao-nav-dropdown:focus-within > .olao-dropdown-menu {
+        display: block;
+    }
+}
+
+.olao-dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--olao-text);
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.olao-dropdown-menu a:hover {
+    background: var(--olao-bg);
+    color: var(--olao-brown);
+}
+
+.olao-container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 32px 5%;
+    min-height: 60vh;
+}
+
+.olao-main {
+    width: 100%;
+}
+
+.olao-main h1,
+.olao-main h2,
+.olao-main h3,
+.olao-main h4 {
+    color: var(--olao-brown);
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.olao-main h1 {
+    font-size: 36px;
+    margin-bottom: 22px;
+}
+
+.olao-main h2 {
+    font-size: 28px;
+}
+
+.olao-main h3 {
+    font-size: 21px;
+}
+
+.olao-main .card {
+    border: 1px solid var(--olao-border);
+    border-radius: var(--olao-radius);
+    background: var(--olao-white);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.olao-main .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--olao-shadow);
+}
+
+.olao-main .card-body {
+    padding: 20px;
+}
+
+.olao-main .card-title a {
+    color: var(--olao-brown);
+    text-decoration: none;
+}
+
+.olao-main .card-title a:hover {
+    color: var(--olao-accent);
+}
+
+.olao-main img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.olao-main .card-img-top {
+    width: 100%;
+    object-fit: cover;
+}
+
+img.main-image {
+    width: 300px;
+    border-radius: 6px;
+}
+
+img.additional-image {
+    width: 180px;
+    border-radius: 5px;
+}
+
+.olao-main .btn {
+    border-radius: 4px;
+    font-size: 13px;
+    padding: 9px 20px;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.olao-main .btn-primary,
+.olao-main .btn-success {
+    background: var(--olao-brown);
+    border-color: var(--olao-brown);
+}
+
+.olao-main .btn-primary:hover,
+.olao-main .btn-success:hover {
+    background: var(--olao-accent);
+    border-color: var(--olao-accent);
+}
+
+.olao-main .btn-outline-dark {
+    color: var(--olao-brown);
+    border-color: var(--olao-brown);
+}
+
+.olao-main .btn-outline-dark:hover {
+    background: var(--olao-brown);
+    border-color: var(--olao-brown);
+    color: white;
+}
+
+.olao-main .btn-danger {
+    background: #A66F6F;
+    border-color: #A66F6F;
+}
+
+.olao-main .btn-danger:hover {
+    background: #8E5959;
+    border-color: #8E5959;
+}
+
+.olao-main .form-control,
+.olao-main .form-select {
+    border: 1px solid var(--olao-border);
+    border-radius: 5px;
+    padding: 10px 12px;
+    color: var(--olao-text);
+    background-color: white;
+}
+
+.olao-main .form-control:focus,
+.olao-main .form-select:focus {
+    border-color: var(--olao-accent);
+    box-shadow: 0 0 0 3px rgba(185, 165, 150, 0.15);
+}
+
+.olao-main .form-label {
+    color: var(--olao-brown);
+    font-size: 14px;
+}
+
+.olao-main .alert {
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+.olao-footer {
+    background: var(--olao-brown);
+    color: white;
+    text-align: center;
+    padding: 32px 20px;
+    margin-top: 40px;
+}
+
+.olao-footer-logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 7px;
+}
+
+.olao-footer p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 8px 0;
+    color: var(--olao-beige);
+}
+
+.olao-footer span {
+    display: block;
+    margin-top: 18px;
+    font-size: 11px;
+    color: #CFC3B8;
+}
+
+.olao-start {
+    max-width: 850px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.olao-start-heading {
+    margin-bottom: 30px;
+}
+
+.olao-start-label {
+    color: var(--olao-muted);
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.olao-start-heading h1 {
+    margin: 15px 0;
+}
+
+.olao-start-heading p {
+    color: var(--olao-muted);
+}
+
+.olao-role-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 760px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.olao-role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 210px;
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    color: var(--olao-text);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.olao-role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--olao-shadow);
+    color: var(--olao-brown);
+}
+
+.olao-role-icon {
+    font-size: 34px;
+    color: var(--olao-accent);
+}
+
+.olao-role-card h2 {
+    font-size: 23px;
+    margin: 10px 0 16px;
+}
+
+.olao-role-card p {
+    color: var(--olao-muted);
+    font-size: 14px;
+}
+
+.olao-role-button {
+    margin-top: 5px;
+    padding: 9px 25px;
+    background: var(--olao-brown);
+    color: white;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.olao-start-register {
+    margin-top: 25px;
+    color: var(--olao-muted);
+    font-size: 14px;
+}
+
+.olao-start-register a {
+    color: var(--olao-brown);
+    margin-left: 5px;
+}
+
+.olao-start-register a:hover {
+    color: var(--olao-accent);
+}
+
+@media (max-width: 768px) {
+    .olao-header {
+        padding: 16px 15px;
+    }
+
+    .olao-header-inner {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .olao-logo {
+        font-size: 32px;
+    }
+
+    .olao-header-right {
+        gap: 15px;
+    }
+
+    .olao-navigation {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px;
+    }
+
+    .olao-nav-dropdown {
+        width: 100%;
+    }
+
+    .olao-nav-link {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 12px 5px;
+        border-bottom: 1px solid var(--olao-border);
+    }
+
+    .olao-dropdown-menu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        background: var(--olao-bg);
+        padding-left: 15px;
+    }
+
+    .olao-nav-dropdown.is-open > .olao-dropdown-menu {
+        display: block;
+    }
+
+    .olao-container {
+        padding: 22px 15px;
+    }
+
+    .olao-main h1 {
+        font-size: 28px;
+    }
+
+    .olao-main h2 {
+        font-size: 24px;
+    }
+
+    .olao-main .card-body {
+        padding: 15px;
+    }
+
+    .olao-footer {
+        padding: 28px 15px;
+    }
+}
+
+@media (max-width: 650px) {
+    .olao-role-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .olao-role-card {
+        min-height: 175px;
+    }
+}
+
+/* КАРТОЧКИ ТОВАРОВ OLAO */
+
+.olao-hero {
+    background: #FFFFFF;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    text-align: center;
+    padding: 32px 20px;
+    margin-bottom: 55px;
+}
+
+.olao-hero-label {
+    color: var(--olao-accent);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.olao-hero h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 42px);
+    color: var(--olao-brown);
+}
+
+.olao-products-section {
+    margin-bottom: 50px;
+}
+
+.olao-section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.olao-section-heading span {
+    color: var(--olao-accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.olao-section-heading h2 {
+    font-family: Georgia, serif;
+    color: var(--olao-brown);
+    font-size: 30px;
+    margin-top: 7px;
+}
+
+.olao-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.olao-product-card {
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.olao-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(81, 70, 62, 0.10);
+}
+
+.olao-product-image {
+    display: block;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background: #F1ECE6;
+}
+
+.olao-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.olao-product-card:hover .olao-product-image img {
+    transform: scale(1.04);
+}
+
+.olao-product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.olao-product-category {
+    color: var(--olao-accent);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.olao-product-info h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.olao-product-info h3 a {
+    color: var(--olao-brown);
+    text-decoration: none;
+}
+
+.olao-product-info h3 a:hover {
+    color: var(--olao-accent);
+}
+
+.olao-product-description {
+    color: var(--olao-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.olao-product-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.olao-product-price {
+    color: var(--olao-brown);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.olao-product-button {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: var(--olao-brown);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid var(--olao-brown);
+    border-radius: 4px;
+    transition: 0.2s ease;
+}
+
+.olao-product-button:hover {
+    background: var(--olao-accent);
+    border-color: var(--olao-accent);
+    color: white;
+}
+
+.olao-empty {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+    .olao-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .olao-products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .olao-product-image {
+        height: 300px;
+    }
+
+    .olao-hero {
+        padding: 25px 15px;
+        margin-bottom: 35px;
+    }
+
+    .olao-section-heading h2 {
+        font-size: 25px;
+    }
+}
+
+.olao-detail {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.olao-back-link {
+    display: inline-block;
+    color: var(--olao-muted);
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.olao-back-link:hover {
+    color: var(--olao-brown);
+}
+
+.olao-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.olao-gallery {
+    min-width: 0;
+}
+
+.olao-gallery-main {
+    width: 100%;
+    height: 480px;
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.olao-gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.olao-image-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--olao-muted);
+    font-size: 14px;
+}
+
+.olao-image-placeholder[hidden],
+.olao-gallery-main img[hidden] {
+    display: none;
+}
+
+.olao-gallery-thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.olao-gallery-thumb {
+    width: 95px;
+    height: 95px;
+    padding: 3px;
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.olao-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.olao-gallery-thumb:hover,
+.olao-gallery-thumb.active {
+    border-color: var(--olao-brown);
+}
+
+.olao-detail-info {
+    min-width: 0;
+    padding: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.olao-detail-category {
+    color: var(--olao-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.olao-main .olao-detail-title {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.olao-detail-price {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--olao-brown);
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--olao-border);
+}
+
+.olao-detail-description {
+    margin: 25px 0;
+    color: var(--olao-text);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.olao-detail-description h3,
+.olao-detail-contacts h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.olao-detail-contacts {
+    background: white;
+    padding: 22px;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.olao-detail-date {
+    font-size: 12px;
+    color: var(--olao-muted);
+}
+
+.olao-comments {
+    border-top: 1px solid var(--olao-border);
+    margin-top: 45px;
+    padding-top: 30px;
+    margin-bottom: 30px;
+}
+
+.olao-comments h2 {
+    margin-bottom: 22px;
+}
+
+.olao-comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.olao-comment {
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 7px;
+    padding: 18px 22px;
+    overflow-wrap: anywhere;
+}
+
+.olao-comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.olao-comment-header strong {
+    font-size: 14px;
+    color: var(--olao-brown);
+}
+
+.olao-comment-header span {
+    font-size: 11px;
+    color: var(--olao-muted);
+}
+
+.olao-comment p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.olao-no-comments {
+    color: var(--olao-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.olao-comment-form {
+    max-width: 750px;
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.olao-comment-form h3 {
+    margin-bottom: 20px;
+}
+
+.olao-comment-form textarea {
+    height: 100px;
+    min-height: 100px;
+    resize: vertical;
+}
+
+@media (max-width: 900px) {
+    .olao-detail-grid {
+        gap: 25px;
+    }
+
+    .olao-gallery-main {
+        height: 380px;
+    }
+}
+
+@media (max-width: 768px) {
+    .olao-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .olao-gallery-main {
+        height: 380px;
+    }
+
+    .olao-detail-info {
+        padding: 0;
+    }
+
+    .olao-detail-price {
+        font-size: 26px;
+    }
+
+    .olao-gallery-thumb {
+        width: 75px;
+        height: 75px;
+    }
+
+    .olao-comments {
+        margin-top: 30px;
+    }
+
+    .olao-comment-form {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 450px) {
+    .olao-gallery-main {
+        height: 300px;
+    }
+}
+
+
+/* СТРАНИЦА КАТЕГОРИИ */
+
+.olao-category-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.olao-category-heading {
+    text-align: center;
+    margin: 15px 0 35px;
+}
+
+.olao-category-heading span {
+    color: var(--olao-accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.olao-category-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 40px);
+    color: var(--olao-brown);
+    margin-top: 12px;
+}
+
+.olao-search-panel {
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 40px;
+}
+
+.olao-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.olao-search-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.olao-search-input .mb-3 {
+    margin-bottom: 0 !important;
+}
+
+.olao-search-input .form-control {
+    min-height: 43px;
+}
+
+.olao-search-button {
+    flex-shrink: 0;
+    min-height: 43px;
+    padding: 0 25px;
+    background: var(--olao-brown);
+    color: white;
+    border: 1px solid var(--olao-brown);
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.olao-search-button:hover {
+    background: var(--olao-accent);
+    border-color: var(--olao-accent);
+}
+
+.olao-catalog-heading {
+    margin-bottom: 25px;
+}
+
+.olao-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.olao-pagination .page-link {
+    color: var(--olao-brown);
+    border-color: var(--olao-border);
+}
+
+.olao-pagination .page-item.active .page-link {
+    background: var(--olao-brown);
+    border-color: var(--olao-brown);
+    color: white;
+}
+
+.olao-pagination .page-link:hover {
+    background: var(--olao-beige);
+    color: var(--olao-brown);
+}
+
+.olao-empty-category {
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.olao-empty-label {
+    color: var(--olao-accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.olao-empty-category h2 {
+    font-family: Georgia, serif;
+    margin: 15px 0;
+}
+
+.olao-empty-category p {
+    color: var(--olao-muted);
+    margin-bottom: 25px;
+}
+
+.olao-empty-category .olao-product-button {
+    display: inline-block;
+    padding: 11px 25px;
+}
+
+@media (max-width: 550px) {
+    .olao-search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .olao-search-button {
+        width: 100%;
+    }
+
+    .olao-category-heading {
+        margin-bottom: 25px;
+    }
+
+    .olao-search-panel {
+        padding: 13px;
+        margin-bottom: 30px;
+    }
+}
+
+/* ЛИЧНЫЙ КАБИНЕТ OLAO */
+
+.olao-profile {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.olao-profile-welcome {
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    padding: 30px 35px;
+    margin-bottom: 45px;
+}
+
+.olao-profile-label {
+    display: block;
+    color: var(--olao-accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.olao-profile-welcome h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.olao-profile-welcome p {
+    color: var(--olao-muted);
+    margin: 0;
+}
+
+.olao-profile-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.olao-profile-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    margin-bottom: 5px;
+}
+
+.olao-profile-heading p {
+    color: var(--olao-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.olao-add-product {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--olao-brown);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    padding: 12px 23px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.olao-add-product span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.olao-add-product:hover {
+    background: var(--olao-accent);
+    color: white;
+}
+
+.olao-product-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.olao-edit-button,
+.olao-delete-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 5px;
+    border: 1px solid var(--olao-border);
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.2s ease;
+}
+
+.olao-edit-button {
+    color: var(--olao-brown);
+}
+
+.olao-edit-button:hover {
+    background: var(--olao-bg);
+    border-color: var(--olao-accent);
+    color: var(--olao-brown);
+}
+
+.olao-delete-button {
+    color: #A66F6F;
+}
+
+.olao-delete-button:hover {
+    background: #A66F6F;
+    border-color: #A66F6F;
+    color: white;
+}
+
+.olao-profile-empty {
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 8px;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.olao-empty-icon {
+    color: var(--olao-accent);
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.olao-profile-empty h3 {
+    font-family: Georgia, serif;
+    margin-bottom: 10px;
+}
+
+.olao-profile-empty p {
+    color: var(--olao-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+    .olao-profile-welcome {
+        padding: 24px 20px;
+        margin-bottom: 35px;
+    }
+
+    .olao-profile-welcome h1 {
+        font-size: 28px;
+    }
+
+    .olao-profile-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .olao-profile-heading h2 {
+        font-size: 25px;
+    }
+
+    .olao-add-product {
+        width: 100%;
+    }
+}
+
+
+/* ПРОСМОТР СВОЕГО ОБЪЯВЛЕНИЯ */
+
+.olao-profile-detail {
+    max-width: 1200px;
+}
+
+.olao-profile-detail-label {
+    color: var(--olao-accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.olao-owner-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.olao-owner-edit,
+.olao-owner-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.olao-owner-edit {
+    background: var(--olao-brown);
+    border: 1px solid var(--olao-brown);
+    color: white;
+}
+
+.olao-owner-edit:hover {
+    background: var(--olao-accent);
+    border-color: var(--olao-accent);
+    color: white;
+}
+
+.olao-owner-delete {
+    background: white;
+    border: 1px solid #D8B9B9;
+    color: #A66F6F;
+}
+
+.olao-owner-delete:hover {
+    background: #A66F6F;
+    border-color: #A66F6F;
+    color: white;
+}
+
+.olao-profile-no-comments {
+    background: white;
+    border: 1px solid var(--olao-border);
+    border-radius: 7px;
+    padding: 22px;
+    color: var(--olao-muted);
+    font-size: 14px;
+}
+
+.olao-profile-detail .olao-comment {
+    transition: box-shadow 0.2s ease;
+}
+
+.olao-profile-detail .olao-comment:hover {
+    box-shadow: var(--olao-shadow);
+}
+
+@media (max-width: 768px) {
+    .olao-profile-detail-label {
+        margin-bottom: 18px;
+    }
+
+    .olao-owner-actions {
+        margin-top: 22px;
+    }
+}
